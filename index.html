@@ -4,101 +4,686 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Gubros Abayas & More — Links</title>
-  <meta name="description" content="Gubros Abayas & More — Elegance tailored for you. Order on WhatsApp, shop via Selar, find us in Kano." />
+  <meta name="description" content="Gubros Abayas & More — Elegance tailored for you. Order on WhatsApp, shop via Selar, find us on Maps, or call." />
   <meta name="theme-color" content="#0f172a" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Gubros Abayas & More" />
+  <meta property="og:description" content="Elegance Tailored For You — Order on WhatsApp or shop via Selar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" />
+  <meta property="og:url" content="" />
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 
-  <!-- Tailwind -->
+  <!-- Tailwind (used for modern layout) -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bootstrap 3.3.5 (you said you know it — included for familiarity & grid parity) -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+
+  <!-- Font Awesome (icons replacing placeholders) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-yH6f6E1z9b8g2v3kq7sO1oU7n1b1Gk2e4q+Q2h1w9I9vG9n5N4Qm5k5s7m7c8Jc1Wjv8K5wQ0f7X4z1c5r6w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <style>
     :root{
       --accent:#C5A46D;
+      --muted:#9aa6b2;
     }
+
+    /* Base */
+    html,body{height:100%}
     body{
-      font-family:'Outfit',sans-serif;
-      background:linear-gradient(180deg,#0b0f19,#05060a);
+      margin:0;
+      font-family:'Outfit', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1000px 400px at 10% 8%, rgba(3,7,18,0.7), transparent),
+                  linear-gradient(180deg,#071020 0%, #05060a 100%);
       color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:36px;
     }
-    .heading{
-      font-family:'Cormorant Garamond',serif;
-      letter-spacing:.4px;
+
+    /* subtle cyber grid */
+    .bg-grid {
+      position: fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:
+        linear-gradient(transparent 82%, rgba(255,255,255,0.02) 82%),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 28px, 28px 100%;
+      filter: blur(12px) contrast(.9);
+      mix-blend-mode: overlay;
     }
-    .glass{
-      backdrop-filter: blur(10px) saturate(150%);
-      background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.08);
+
+    /* card */
+    .pane {
+      z-index:10;
+      width:100%;
+      max-width:980px;
+      border-radius:18px;
+      padding:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7), inset 0 -2px 0 rgba(255,255,255,0.01);
+      backdrop-filter: blur(8px) saturate(120%);
+      position:relative;
+      overflow:hidden;
     }
-    .neon-btn{
-      transition:transform .2s ease, box-shadow .2s ease;
+
+    /* header / nav */
+    .brand-title { font-family:'Cormorant Garamond', serif; letter-spacing:.4px; color:var(--accent); }
+    .nav a { color: rgba(230,238,248,0.85); text-decoration:none; }
+    .nav a:hover { color: var(--accent); text-decoration:none; }
+
+    /* buttons */
+    .btn-neon {
+      display:inline-flex; align-items:center; gap:.6rem;
+      padding:.6rem .9rem;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      transition:transform .14s ease, box-shadow .14s ease;
     }
-    .neon-btn:hover{
-      transform:translateY(-2px);
-      box-shadow:0 6px 20px rgba(0,255,255,0.2);
+    .btn-neon:focus{ outline: none; box-shadow: 0 0 14px rgba(197,164,109,0.12); transform: translateY(-2px); }
+    .btn-whatsapp { background: linear-gradient(90deg,#0f5132,#0b6b3a); color:white; }
+    .btn-selar { background: linear-gradient(90deg,#5b21b6,#7c3aed); color:white; }
+    .btn-facebook { background: linear-gradient(90deg,#0b3b73,#12539b); color:white; }
+    .btn-maps { background: linear-gradient(90deg,#6f4b00,#c17a00); color:white; }
+    .btn-call { background: linear-gradient(90deg,#1f2937,#111827); color:white; }
+
+    /* small utilities */
+    .utility-btn { background:transparent; border:none; color:rgba(230,238,248,0.9); padding:8px; border-radius:8px; }
+    .utility-btn:focus{ outline:3px solid rgba(197,164,109,0.14); }
+
+    /* responsive tweaks */
+    @media (max-width:720px){
+      .pane{ padding:16px; border-radius:14px; }
+      .nav { display:none } /* collapse navigation for small screens (we'll show a simple menu block below) */
     }
+
+    /* subtle scanline */
+    .pane::before{
+      content:"";
+      position:absolute; inset:0; pointer-events:none;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0) 100%);
+      mix-blend-mode: overlay; opacity:0.7;
+      transform: translateY(-100%); animation: scan 9s linear infinite;
+    }
+    @keyframes scan{0%{transform:translateY(-120%)}100%{transform:translateY(120%)}}
+
+    /* accessibility: focus-visible styles */
+    :focus-visible { outline:3px solid rgba(197,164,109,0.12); outline-offset:3px; border-radius:8px; }
+
+    /* footer */
+    .muted { color:var(--muted); font-size:.9rem; }
+
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center">
+<body>
 
-  <!-- NAVIGATION -->
-  <nav class="w-full glass px-6 py-4 flex items-center justify-between">
-    <h1 class="heading text-2xl font-semibold text-[var(--accent)]">Gubros Abayas & More</h1>
-    <ul class="flex gap-6 text-sm">
-      <li><a href="#" class="hover:text-[var(--accent)]">Home</a></li>
-      <li><a href="#shop" class="hover:text-[var(--accent)]">Shop</a></li>
-      <li><a href="#contact" class="hover:text-[var(--accent)]">Contact</a></li>
-      <li><a href="#about" class="hover:text-[var(--accent)]">About</a></li>
-    </ul>
-  </nav>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-  <!-- MAIN -->
-  <main class="flex flex-col items-center px-6 py-10">
-    <!-- Branding -->
-    <img src="profile.jpg" alt="Gubros Abayas & More" class="w-28 h-28 rounded-full border-4 border-[var(--accent)] object-cover shadow-lg">
-    <h2 class="heading mt-4 text-3xl text-[var(--accent)]">Gubros Abayas & More</h2>
-    <p class="text-sm italic text-slate-300">Elegance Tailored For You</p>
-    <p class="text-xs text-slate-400 mt-1">Kantin Kawarki, Kano State — +234 915 956 5117</p>
+  <div class="pane">
 
-    <!-- Links -->
-    <div class="mt-6 w-full max-w-sm flex flex-col gap-4">
+    <!-- NAVBAR (non-sticky premium) -->
+    <header class="d-flex align-items-center justify-content-between" role="banner" style="gap:12px;">
+      <div class="d-flex align-items-center" style="gap:12px;">
+        <img src="profile.jpg" alt="Gubros logo" width="56" height="56" style="border-radius:12px; border:2px solid rgba(197,164,109,0.12); object-fit:cover;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23050b16%22/><text x=%224%22 y=%2258%22 fill=%22%23C5A46D%22 font-size=%2238%22 font-family=%22Outfit%22>G</text></svg>'">
+        <div>
+          <div class="brand-title" style="font-size:20px; font-weight:600;">Gubros Abayas & More</div>
+          <div class="muted" style="font-size:12px;">Kantin Kawarki, Kano State</div>
+        </div>
+      </div>
 
-      <a href="https://wa.me/2349159565117?text=Hello%20Gubros%2C%20I%20want%20to%20order" 
-         target="_blank"
-         class="neon-btn block text-center py-3 rounded-lg font-semibold bg-green-600 text-white">
-        💬 Order on WhatsApp
-      </a>
+      <nav class="nav d-none d-md-flex" aria-label="Main">
+        <a href="#" class="mr-4">Home</a>
+        <a href="#shop" class="mr-4">Shop</a>
+        <a href="#contact" class="mr-4">Contact</a>
+        <a href="#about">About</a>
+      </nav>
 
-      <a href="https://selar.com/s955kc5355" target="_blank" 
-         class="neon-btn block text-center py-3 rounded-lg font-semibold bg-purple-600 text-white" id="shop">
-        🛍 Shop on Selar
-      </a>
+      <div class="d-flex align-items-center" style="gap:8px;">
+        <button id="shareBtn" class="utility-btn" title="Share this page" aria-label="Share this page"><i class="fa-solid fa-share-nodes"></i></button>
+        <button id="toggleTheme" class="utility-btn" title="Toggle theme" aria-pressed="false"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      </div>
+    </header>
 
-      <a href="https://facebook.com/" target="_blank" 
-         class="neon-btn block text-center py-3 rounded-lg font-semibold bg-blue-600 text-white">
-        👍 Like on Facebook
-      </a>
+    <!-- HERO / Intro row -->
+    <section class="mt-4 d-flex flex-wrap align-items-center" style="gap:18px;">
+      <div style="flex:1; min-width:240px;">
+        <h2 class="brand-title" style="font-size:28px; margin:0 0 6px 0;">Elegance Tailored For You</h2>
+        <p class="muted" style="margin:0 0 8px 0;">Premium abayas, custom fittings & accessories. Fast orders via WhatsApp, secure checkout on Selar.</p>
 
-      <a href="https://goo.gl/maps/" target="_blank" 
-         class="neon-btn block text-center py-3 rounded-lg font-semibold bg-yellow-500 text-white">
-        📍 Find Us on Google Maps
-      </a>
+        <!-- Primary CTA group -->
+        <div class="mt-3" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn-neon btn-whatsapp" href="https://wa.me/2349159565117?text=Hello%20Gubros%2C%20I%20want%20to%20order" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Order on WhatsApp
+          </a>
 
-      <a href="tel:+2349159565117" 
-         class="neon-btn block text-center py-3 rounded-lg font-semibold bg-gray-800 text-white" id="contact">
-        📞 Call Us
-      </a>
-    </div>
+          <a id="shop" class="btn-neon btn-selar" href="https://selar.com/s955kc5355" target="_blank" rel="noopener" aria-label="Shop on Selar">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Shop on Selar
+          </a>
+        </div>
+      </div>
 
-    <!-- Footer -->
-    <footer class="mt-10 text-xs text-slate-400 border-t border-slate-700 pt-4 w-full max-w-sm text-center" id="about">
-      © <span id="year"></span> Gubros Abayas & More
+      <!-- profile / contact quick card -->
+      <aside style="min-width:210px; max-width:310px;">
+        <div style="border-radius:12px; padding:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)); border:1px solid rgba(255,255,255,0.03);">
+          <div class="d-flex align-items-center" style="gap:10px;">
+            <img src="profile.jpg" alt="Gubros storefront" width="64" height="64" style="border-radius:8px; object-fit:cover; border:1px solid rgba(255,255,255,0.04)">
+            <div>
+              <div style="font-weight:600;">Gubros Abayas & More</div>
+              <div class="muted" style="font-size:12px;">Kantin Kawarki, Kano</div>
+            </div>
+          </div>
+
+          <div class="mt-3" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn-neon btn-facebook" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook
+            </a>
+
+            <a class="btn-neon btn-maps" href="https://goo.gl/maps/" target="_blank" rel="noopener" aria-label="Google Maps">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Map
+            </a>
+          </div>
+
+          <div class="mt-3 d-flex align-items-center" style="gap:8px; justify-content:space-between;">
+            <div>
+              <div class="muted" style="font-size:12px;">Call / WhatsApp</div>
+              <div style="font-weight:600;">+234 915 956 5117</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="copyPhone" class="utility-btn" title="Copy phone"><i class="fa-solid fa-copy"></i></button>
+              <a class="btn-neon btn-call" href="tel:+2349159565117" aria-label="Call us"><i class="fa-solid fa-phone"></i></a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- LINKS GRID -->
+    <section class="mt-6" id="links">
+      <div class="row" style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="col-sm-6" style="flex:1 1 280px;">
+          <a href="https://wa.me/2349159565117?text=Hello%20Gubros%2C%20I%20want%20to%20order" target="_blank" rel="noopener" class="btn-neon btn-whatsapp" style="width:100%; justify-content:flex-start;">
+            <i class="fa-brands fa-whatsapp fa-lg" style="min-width:28px"></i>
+            <div style="text-align:left;">
+              <div style="font-weight:600;">Order on WhatsApp</div>
+              <div class="muted" style="font-size:12px;">Fast orders & custom requests</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-sm-6" style="flex:1 1 280px;">
+          <a href="https://selar.com/s955kc5355" id="selarLink" target="_blank" rel="noopener" class="btn-neon btn-selar" style="width:100%; justify-content:flex-start;">
+            <i class="fa-solid fa-bag-shopping fa-lg" style="min-width:28px"></i>
+            <div style="text-align:left;">
+              <div style="font-weight:600;">Shop on Selar</div>
+              <div class="muted" style="font-size:12px;">Secure checkout, product gallery</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-sm-6" style="flex:1 1 280px;">
+          <a href="https://facebook.com/" class="btn-neon btn-facebook" style="width:100%; justify-content:flex-start;" target="_blank" rel="noopener">
+            <i class="fa-brands fa-facebook-f fa-lg" style="min-width:28px"></i>
+            <div style="text-align:left;">
+              <div style="font-weight:600;">Like on Facebook</div>
+              <div class="muted" style="font-size:12px;">Follow news & new arrivals</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-sm-6" style="flex:1 1 280px;">
+          <a href="https://goo.gl/maps/" class="btn-neon btn-maps" style="width:100%; justify-content:flex-start;" target="_blank" rel="noopener">
+            <i class="fa-solid fa-location-dot fa-lg" style="min-width:28px"></i>
+            <div style="text-align:left;">
+              <div style="font-weight:600;">Find Us on Maps</div>
+              <div class="muted" style="font-size:12px;">Kantin Kawarki — get directions</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="mt-6" id="contact">
+      <form id="contactForm" class="row" style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div style="flex:1 1 280px;">
+          <label class="sr-only" for="name">Your name</label>
+          <input id="name" name="name" placeholder="Your name (optional)" class="form-control" style="background:transparent; border:1px solid rgba(255,255,255,0.04); color:inherit; border-radius:8px; padding:10px;">
+        </div>
+
+        <div style="flex:1 1 100%;">
+          <label class="sr-only" for="message">Message</label>
+          <textarea id="message" name="message" required placeholder="Message — size, color, custom notes..." class="form-control" style="background:transparent; border:1px solid rgba(255,255,255,0.04); color:inherit; border-radius:8px; padding:10px; min-height:90px;"></textarea>
+        </div>
+
+        <div style="flex:1 1 260px; display:flex; gap:8px; align-items:center;">
+          <button type="submit" class="btn-neon btn-whatsapp" style="flex:1;">✉️ Send via WhatsApp</button>
+          <a href="mailto:info@gubros.com" class="muted" style="font-size:.95rem; align-self:center;">Or email us</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-6" style="display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid rgba(255,255,255,0.03); padding-top:12px;">
+      <div class="muted">© <span id="year"></span> Gubros Abayas & More</div>
+      <div class="muted" style="font-size:.95rem;">
+        <a href="#" class="muted" id="privacy">Privacy</a> · <a href="#" class="muted" id="terms">Terms</a>
+      </div>
     </footer>
-  </main>
+  </div>
 
+  <!-- live region toast -->
+  <div id="toast" role="status" aria-live="polite" style="position:fixed; left:50%; bottom:36px; transform:translateX(-50%); z-index:2000; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.6); display:none; color:#fff;">Copied</div>
+
+  <!-- JS -->
   <script>
+    // year
     document.getElementById('year').textContent = new Date().getFullYear();
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gubros Abayas & More — Links</title>
+  <meta name="description" content="Gubros Abayas & More — Elegance tailored for you. Order on WhatsApp, shop via Selar, find us on Maps, or call." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Gubros Abayas & More" />
+  <meta property="og:description" content="Elegance Tailored For You — Order on WhatsApp or shop via Selar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" />
+  <meta property="og:url" content="" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (used for modern layout) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bootstrap 3.3.5 (you said you know it — included for familiarity & grid parity) -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+
+  <!-- Font Awesome (icons replacing placeholders) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-yH6f6E1z9b8g2v3kq7sO1oU7n1b1Gk2e4q+Q2h1w9I9vG9n5N4Qm5k5s7m7c8Jc1Wjv8K5wQ0f7X4z1c5r6w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root{
+      --accent:#C5A46D;
+      --muted:#9aa6b2;
+    }
+
+    /* Base */
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Outfit', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1000px 400px at 10% 8%, rgba(3,7,18,0.7), transparent),
+                  linear-gradient(180deg,#071020 0%, #05060a 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:36px;
+    }
+
+    /* subtle cyber grid */
+    .bg-grid {
+      position: fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:
+        linear-gradient(transparent 82%, rgba(255,255,255,0.02) 82%),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 28px, 28px 100%;
+      filter: blur(12px) contrast(.9);
+      mix-blend-mode: overlay;
+    }
+
+    /* card */
+    .pane {
+      z-index:10;
+      width:100%;
+      max-width:980px;
+      border-radius:18px;
+      padding:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7), inset 0 -2px 0 rgba(255,255,255,0.01);
+      backdrop-filter: blur(8px) saturate(120%);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* header / nav */
+    .brand-title { font-family:'Cormorant Garamond', serif; letter-spacing:.4px; color:var(--accent); }
+    .nav a { color: rgba(230,238,248,0.85); text-decoration:none; }
+    .nav a:hover { color: var(--accent); text-decoration:none; }
+
+    /* buttons */
+    .btn-neon {
+      display:inline-flex; align-items:center; gap:.6rem;
+      padding:.6rem .9rem;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      transition:transform .14s ease, box-shadow .14s ease;
+    }
+    .btn-neon:focus{ outline: none; box-shadow: 0 0 14px rgba(197,164,109,0.12); transform: translateY(-2px); }
+    .btn-whatsapp { background: linear-gradient(90deg,#0f5132,#0b6b3a); color:white; }
+    .btn-selar { background: linear-gradient(90deg,#5b21b6,#7c3aed); color:white; }
+    .btn-facebook { background: linear-gradient(90deg,#0b3b73,#12539b); color:white; }
+    .btn-maps { background: linear-gradient(90deg,#6f4b00,#c17a00); color:white; }
+    .btn-call { background: linear-gradient(90deg,#1f2937,#111827); color:white; }
+
+    /* small utilities */
+    .utility-btn { background:transparent; border:none; color:rgba(230,238,248,0.9); padding:8px; border-radius:8px; }
+    .utility-btn:focus{ outline:3px solid rgba(197,164,109,0.14); }
+
+    /* responsive tweaks */
+    @media (max-width:720px){
+      .pane{ padding:16px; border-radius:14px; }
+      .nav { display:none } /* collapse navigation for small screens (we'll show a simple menu block below) */
+    }
+
+    /* subtle scanline */
+    .pane::before{
+      content:"";
+      position:absolute; inset:0; pointer-events:none;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0) 100%);
+      mix-blend-mode: overlay; opacity:0.7;
+      transform: translateY(-100%); animation: scan 9s linear infinite;
+    }
+    @keyframes scan{0%{transform:translateY(-120%)}100%{transform:translateY(120%)}}
+
+    /* accessibility: focus-visible styles */
+    :focus-visible { outline:3px solid rgba(197,164,109,0.12); outline-offset:3px; border-radius:8px; }
+
+    /* footer */
+    .muted { color:var(--muted); font-size:.9rem; }
+
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="pane">
+
+    <!-- NAVBAR (non-sticky premium) -->
+    <header class="d-flex align-items-center justify-content-between" role="banner" style="gap:12px;">
+      <div class="d-flex align-items-center" style="gap:12px;">
+        <img src="profile.jpg" alt="Gubros logo" width="56" height="56" style="border-radius:12px; border:2px solid rgba(197,164,109,0.12); object-fit:cover;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23050b16%22/><text x=%224%22 y=%2258%22 fill=%22%23C5A46D%22 font-size=%2238%22 font-family=%22Outfit%22>G</text></svg>'">
+        <div>
+          <div class="brand-title" style="font-size:20px; font-weight:600;">Gubros Abayas & More</div>
+          <div class="muted" style="font-size:12px;">Kantin Kawarki, Kano State</div>
+        </div>
+      </div>
+
+      <nav class="nav d-none d-md-flex" aria-label="Main">
+        <a href="#" class="mr-4">Home</a>
+        <a href="#shop" class="mr-4">Shop</a>
+        <a href="#contact" class="mr-4">Contact</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="d-flex align-items-center" style="gap:8px;">
+        <button id="shareBtn" class="utility-btn" title="Share this page" aria-label="Share this page"><i class="fa-solid fa-share-nodes"></i></button>
+        <button id="toggleTheme" class="utility-btn" title="Toggle theme" aria-pressed="false"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      </div>
+    </header>
+
+    <!-- HERO / Intro row -->
+    <section class="mt-4 d-flex flex-wrap align-items-center" style="gap:18px;">
+      <div style="flex:1; min-width:240px;">
+        <h2 class="brand-title" style="font-size:28px; margin:0 0 6px 0;">Elegance Tailored For You</h2>
+        <p class="muted" style="margin:0 0 8px 0;">Premium abayas, custom fittings & accessories. Fast orders via WhatsApp, secure checkout on Selar.</p>
+
+        <!-- Primary CTA group -->
+        <div class="mt-3" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn-neon btn-whatsapp" href="https://wa.me/2349159565117?text=Hello%20Gubros%2C%20I%20want%20to%20order" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Order on WhatsApp
+          </a>
+
+          <a id="shop" class="btn-neon btn-selar" href="https://selar.com/s955kc5355" target="_blank" rel="noopener" aria-label="Shop on Selar">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Shop on Selar
+          </a>
+        </div>
+      </div>
+
+      <!-- profile / contact quick card -->
+      <aside style="min-width:210px; max-width:310px;">
+        <div style="border-radius:12px; padding:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)); border:1px solid rgba(255,255,255,0.03);">
+          <div class="d-flex align-items-center" style="gap:10px;">
+            <img src="profile.jpg" alt="Gubros storefront" width="64" height="64" style="border-radius:8px; object-fit:cover; border:1px solid rgba(255,255,255,0.04)">
+            <div>
+              <div style="font-weight:600;">Gubros Abayas & More</div>
+              <div class="muted" style="font-size:12px;">Kantin Kawarki, Kano</div>
+            </div>
+          </div>
+
+          <div class="mt-3" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn-neon btn-facebook" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook
+            </a>
+
+            <a class="btn-neon btn-maps" href="https://goo.gl/maps/" target="_blank" rel="noopener" aria-label="Google Maps">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Map
+            </a>
+          </div>
+
+          <div class="mt-3 d-flex align-items-center" style="gap:8px; justify-content:space-between;">
+            <div>
+              <div class="muted" style="font-size:12px;">Call / WhatsApp</div>
+              <div style="font-weight:600;">+234 915 956 5117</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="copyPhone" class="utility-btn" title="Copy phone"><i class="fa-solid fa-copy"></i></button>
+              <a class="btn-neon btn-call" href="tel:+2349159565117" aria-label="Call us"><i class="fa-solid fa-phone"></i></a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- LINKS GRID -->
+    <section class="mt-6" id="links">
+      <div class="row" style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="col-sm-6" style="flex:1 1 280px;">
+          <a href="https://wa.me/2349159565117?text=Hello%20Gubros%2C%20I%20want%20to%20order" target="_blank" rel="noopener" class="btn-neon btn-whatsapp" style="width:100%; justify-content:flex-start;">
+            <i class="fa-brands fa-whatsapp fa-lg" style="min-width:28px"></i>
+            <div style="text-align:left;">
+              <div style="font-weight:600;">Order on WhatsApp</div>
+              <div class="muted" style="font-size:12px;">Fast orders & custom requests</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-sm-6" style="flex:1 1 280px;">
+          <a href="https://selar.com/s955kc5355" id="selarLink" target="_blank" rel="noopener" class="btn-neon btn-selar" style="width:100%; justify-content:flex-start;">
+            <i class="fa-solid fa-bag-shopping fa-lg" style="min-width:28px"></i>
+            <div style="text-align:left;">
+              <div style="font-weight:600;">Shop on Selar</div>
+              <div class="muted" style="font-size:12px;">Secure checkout, product gallery</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-sm-6" style="flex:1 1 280px;">
+          <a href="https://facebook.com/" class="btn-neon btn-facebook" style="width:100%; justify-content:flex-start;" target="_blank" rel="noopener">
+            <i class="fa-brands fa-facebook-f fa-lg" style="min-width:28px"></i>
+            <div style="text-align:left;">
+              <div style="font-weight:600;">Like on Facebook</div>
+              <div class="muted" style="font-size:12px;">Follow news & new arrivals</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-sm-6" style="flex:1 1 280px;">
+          <a href="https://goo.gl/maps/" class="btn-neon btn-maps" style="width:100%; justify-content:flex-start;" target="_blank" rel="noopener">
+            <i class="fa-solid fa-location-dot fa-lg" style="min-width:28px"></i>
+            <div style="text-align:left;">
+              <div style="font-weight:600;">Find Us on Maps</div>
+              <div class="muted" style="font-size:12px;">Kantin Kawarki — get directions</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="mt-6" id="contact">
+      <form id="contactForm" class="row" style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div style="flex:1 1 280px;">
+          <label class="sr-only" for="name">Your name</label>
+          <input id="name" name="name" placeholder="Your name (optional)" class="form-control" style="background:transparent; border:1px solid rgba(255,255,255,0.04); color:inherit; border-radius:8px; padding:10px;">
+        </div>
+
+        <div style="flex:1 1 100%;">
+          <label class="sr-only" for="message">Message</label>
+          <textarea id="message" name="message" required placeholder="Message — size, color, custom notes..." class="form-control" style="background:transparent; border:1px solid rgba(255,255,255,0.04); color:inherit; border-radius:8px; padding:10px; min-height:90px;"></textarea>
+        </div>
+
+        <div style="flex:1 1 260px; display:flex; gap:8px; align-items:center;">
+          <button type="submit" class="btn-neon btn-whatsapp" style="flex:1;">✉️ Send via WhatsApp</button>
+          <a href="mailto:info@gubros.com" class="muted" style="font-size:.95rem; align-self:center;">Or email us</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-6" style="display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid rgba(255,255,255,0.03); padding-top:12px;">
+      <div class="muted">© <span id="year"></span> Gubros Abayas & More</div>
+      <div class="muted" style="font-size:.95rem;">
+        <a href="#" class="muted" id="privacy">Privacy</a> · <a href="#" class="muted" id="terms">Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- live region toast -->
+  <div id="toast" role="status" aria-live="polite" style="position:fixed; left:50%; bottom:36px; transform:translateX(-50%); z-index:2000; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.6); display:none; color:#fff;">Copied</div>
+
+  <!-- JS -->
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // toast
+    function showToast(msg='Done') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(()=> t.style.display = 'none', 2200);
+    }
+
+    // copy phone
+    document.getElementById('copyPhone').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('+2349159565117');
+        showToast('Phone copied to clipboard');
+      } catch (e) {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = '+2349159565117';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Phone copied (fallback)');
+      }
+    });
+
+    // share button
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const payload = {
+        title: 'Gubros Abayas & More',
+        text: 'Elegance Tailored For You — Gubros Abayas & More',
+        url: location.href
+      };
+      try {
+        if(navigator.share) {
+          await navigator.share(payload);
+        } else {
+          await navigator.clipboard.writeText(location.href);
+          showToast('Link copied to clipboard');
+        }
+      } catch (e) {
+        showToast('Share cancelled');
+      }
+    });
+
+    // theme toggle (simple)
+    const themeBtn = document.getElementById('toggleTheme');
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      // For demo, switch background quickly:
+      if(next === 'light') {
+        document.body.style.background = 'linear-gradient(180deg,#f7f7f9,#fbfaf7)';
+        document.body.style.color = '#0b1220';
+      } else {
+        document.body.style.background = 'linear-gradient(180deg,#071020,#05060a)';
+        document.body.style.color = '#e6eef8';
+      }
+      themeBtn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+    });
+
+    // contact form -> open WhatsApp with message
+    document.getElementById('contactForm').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!message) return showToast('Please write a message');
+      const text = encodeURIComponent((name ? name + ' — ' : '') + message);
+      const wa = `https://wa.me/2349159565117?text=${text}`;
+      window.open(wa, '_blank', 'noopener');
+    });
+
+    // create lightweight manifest + service worker blob for demo (works on https)
+    (function createManifestAndSW(){
+      const manifest = {
+        name: 'Gubros Abayas & More',
+        short_name: 'Gubros',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#05060a',
+        theme_color: '#0f172a',
+        icons: []
+      };
+      const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = url;
+      document.head.appendChild(link);
+
+      if('serviceWorker' in navigator) {
+        const sw = `
+          const CACHE = 'gubros-shell-v1';
+          self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))); });
+          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))); });
+        `;
+        const swBlob = new Blob([sw], {type:'text/javascript'});
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(()=>{/* likely fails on file:// */});
+      }
+    })();
   </script>
+
+  <!-- Notes / TODO:
+     - Replace profile.jpg with your logo and a high-res hero image for better visual impact.
+     - Update og:image / og:url meta tags for social previews.
+     - For production, move manifest.json & sw.js to real files and serve over HTTPS.
+     - If you prefer Heroicons/Feather instead of Font Awesome I can swap them — tell me which icon pack you prefer.
+  -->
 </body>
 </html>
